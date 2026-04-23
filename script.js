@@ -3,6 +3,7 @@ const STORAGE_KEY = "codex-task-tracker";
 const form = document.querySelector("#task-form");
 const input = document.querySelector("#task-input");
 const priorityInput = document.querySelector("#priority-input");
+const dueDateInput = document.querySelector("#due-date-input");
 const taskList = document.querySelector("#task-list");
 const taskCount = document.querySelector("#task-count");
 const taskMessage = document.querySelector("#task-message");
@@ -27,11 +28,13 @@ form.addEventListener("submit", (event) => {
     id: crypto.randomUUID(),
     title,
     priority: priorityInput.value,
+    dueDate: dueDateInput.value || "",
     completed: false,
   });
 
   input.value = "";
   priorityInput.value = "medium";
+  dueDateInput.value = "";
   saveTasks();
   render();
   input.focus();
@@ -88,12 +91,14 @@ function render() {
     const checkbox = node.querySelector(".task-checkbox");
     const text = node.querySelector(".task-text");
     const priority = node.querySelector(".task-priority");
+    const dueDate = node.querySelector(".task-due-date");
     const deleteButton = node.querySelector(".delete-button");
 
     checkbox.checked = task.completed;
     text.textContent = task.title;
     priority.textContent = formatPriority(task.priority);
     priority.dataset.priority = task.priority ?? "medium";
+    renderDueDate(task, dueDate);
     node.classList.toggle("is-complete", task.completed);
 
     checkbox.addEventListener("change", () => {
@@ -139,4 +144,41 @@ function render() {
 function formatPriority(value) {
   const normalized = value ?? "medium";
   return `${normalized.charAt(0).toUpperCase()}${normalized.slice(1)}`;
+}
+
+function renderDueDate(task, node) {
+  if (!task.dueDate) {
+    node.hidden = true;
+    node.textContent = "";
+    node.classList.remove("is-overdue");
+    return;
+  }
+
+  node.hidden = false;
+  node.textContent = `Due ${formatDueDate(task.dueDate)}`;
+  node.classList.toggle("is-overdue", isOverdue(task));
+}
+
+function formatDueDate(value) {
+  const date = new Date(`${value}T00:00:00`);
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }).format(date);
+}
+
+function isOverdue(task) {
+  if (!task.dueDate || task.completed) {
+    return false;
+  }
+
+  const today = new Date();
+  const localToday = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate()
+  );
+  const due = new Date(`${task.dueDate}T00:00:00`);
+  return due < localToday;
 }

@@ -6,6 +6,7 @@ A lightweight task app built with plain HTML, CSS, and JavaScript. It is designe
 
 - Add tasks
 - Assign low, medium, or high priority
+- Add optional due dates
 - Mark tasks complete
 - Filter by all, active, or completed
 - Delete tasks
@@ -33,3 +34,12 @@ git commit -m "Initial commit: add task tracker app"
 ```
 
 After that, create a GitHub repository and push the branch.
+
+## Example branch workflow
+
+```bash
+git checkout -b codex/my-feature
+git add .
+git commit -m "Add my feature"
+git push -u origin codex/my-feature
+```
