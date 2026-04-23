@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Codex GitHub Test Project</p>
+        <h1>Keep today moving.</h1>
+        <p class="hero-copy">
+          A simple task app for adding, completing, filtering, and deleting tasks.
+        </p>
+      </section>
+
+      <section class="card">
+        <form class="task-form" id="task-form">
+          <label class="sr-only" for="task-input">New task</label>
+          <input
+            id="task-input"
+            name="task"
+            type="text"
+            placeholder="Add a task..."
+            maxlength="120"
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Add Task</button>
+        </form>
+
+        <div class="toolbar">
+          <div class="filters" role="tablist" aria-label="Task filters">
+            <button class="filter is-active" data-filter="all" type="button">All</button>
+            <button class="filter" data-filter="active" type="button">Active</button>
+            <button class="filter" data-filter="completed" type="button">Completed</button>
+          </div>
+          <button class="clear-button" id="clear-completed" type="button">
+            Clear Completed
+          </button>
+        </div>
+
+        <div class="status-row">
+          <p id="task-count">0 tasks left</p>
+          <p id="task-message">Start by adding your first task.</p>
+        </div>
+
+        <ul class="task-list" id="task-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <template id="task-template">
+      <li class="task-item">
+        <label class="task-toggle">
+          <input class="task-checkbox" type="checkbox" />
+          <span class="task-text"></span>
+        </label>
+        <button class="delete-button" type="button" aria-label="Delete task">Delete</button>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
