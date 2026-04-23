@@ -42,6 +42,8 @@
             <option value="high">High priority</option>
             <option value="low">Low priority</option>
           </select>
+          <label class="sr-only" for="due-date-input">Due date</label>
+          <input id="due-date-input" name="dueDate" type="date" aria-label="Due date" />
           <button type="submit">Add Task</button>
         </form>
 
@@ -70,8 +72,13 @@
         <label class="task-toggle">
           <input class="task-checkbox" type="checkbox" />
           <span class="task-content">
-            <span class="task-text"></span>
-            <span class="task-priority"></span>
+            <span class="task-main">
+              <span class="task-text"></span>
+              <span class="task-meta">
+                <span class="task-priority"></span>
+                <span class="task-due-date"></span>
+              </span>
+            </span>
           </span>
         </label>
         <button class="delete-button" type="button" aria-label="Delete task">Delete</button>
