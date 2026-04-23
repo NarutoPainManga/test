@@ -5,6 +5,7 @@ A lightweight task app built with plain HTML, CSS, and JavaScript. It is designe
 ## Features
 
 - Add tasks
+- Assign low, medium, or high priority
 - Mark tasks complete
 - Filter by all, active, or completed
 - Delete tasks

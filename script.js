@@ -2,6 +2,7 @@ const STORAGE_KEY = "codex-task-tracker";
 
 const form = document.querySelector("#task-form");
 const input = document.querySelector("#task-input");
+const priorityInput = document.querySelector("#priority-input");
 const taskList = document.querySelector("#task-list");
 const taskCount = document.querySelector("#task-count");
 const taskMessage = document.querySelector("#task-message");
@@ -25,10 +26,12 @@ form.addEventListener("submit", (event) => {
   tasks.unshift({
     id: crypto.randomUUID(),
     title,
+    priority: priorityInput.value,
     completed: false,
   });
 
   input.value = "";
+  priorityInput.value = "medium";
   saveTasks();
   render();
   input.focus();
@@ -84,10 +87,13 @@ function render() {
     const node = taskTemplate.content.firstElementChild.cloneNode(true);
     const checkbox = node.querySelector(".task-checkbox");
     const text = node.querySelector(".task-text");
+    const priority = node.querySelector(".task-priority");
     const deleteButton = node.querySelector(".delete-button");
 
     checkbox.checked = task.completed;
     text.textContent = task.title;
+    priority.textContent = formatPriority(task.priority);
+    priority.dataset.priority = task.priority ?? "medium";
     node.classList.toggle("is-complete", task.completed);
 
     checkbox.addEventListener("change", () => {
@@ -128,4 +134,9 @@ function render() {
   } else {
     taskMessage.textContent = "Pick a task and keep the momentum going.";
   }
+}
+
+function formatPriority(value) {
+  const normalized = value ?? "medium";
+  return `${normalized.charAt(0).toUpperCase()}${normalized.slice(1)}`;
 }
